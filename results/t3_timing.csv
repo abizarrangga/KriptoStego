@@ -1,0 +1,8 @@
+metode,tahap,n,rata2_ms,std_ms
+LSB,Derive Key + Enkripsi AES,25,688.877,219.396
+LSB,Generate QR,25,96.275,106.455
+LSB,Penyisipan LSB,25,850.136,211.596
+LSB,Ekstraksi LSB,25,797.0,238.735
+LSB,Decode QR,25,107.66,116.255
+LSB,Dekripsi AES,25,644.45,162.628
+LSB,Total,25,3184.396,528.961

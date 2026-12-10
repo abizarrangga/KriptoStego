@@ -1,0 +1,8 @@
+skenario,input,output_diharapkan,output_aktual,hasil
+Normal LSB,"Pesan valid + password + gunung bromo, pulau java - indonesia.jpeg",Pesan pulih 100%,"HTTP 200, pesan cocok=True",LULUS
+Password salah,Stego valid + password salah,Dekripsi ditolak (tag GCM),Verifikasi tag GCM gagal: password salah atau data rusak.,LULUS
+Pesan kosong,Pesan = '',Ditolak dengan pesan error,Pesan tidak boleh kosong.,LULUS
+Pesan terlalu panjang,Pesan 3000 karakter,Ditolak + tampilkan batas maksimal,"Pesan terlalu panjang untuk QR Code level M: 3000 byte, batas maksimal 1701 karakter (QR versi 40), dan batas untuk cover ini 1701 karakter.",LULUS
+File bukan gambar,Upload file teks,Ditolak dengan error format,File cover bukan gambar yang valid (gunakan PNG/BMP/JPG).,LULUS
+Stego bukan hasil sistem,Upload citra cover asli,Ekstraksi header gagal,"Header LSB tidak ditemukan: citra bukan hasil sistem ini, metode salah, atau citra telah dimodifikasi.",LULUS
+Cover terlalu kecil,Citra 16x16 piksel,Ditolak (kapasitas kurang),"Citra cover terlalu kecil untuk QR Code versi terkecil (butuh 1369 bit, tersedia 152 bit).",LULUS

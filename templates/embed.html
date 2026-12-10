@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Enkripsi & Sisipkan{% endblock %}
+{% block content %}
+<h1>Enkripsi &amp; Sisipkan (LSB)</h1>
+<p class="lead">Pesan dienkripsi AES-256-GCM, dikodekan menjadi QR Code, lalu disisipkan ke citra cover menggunakan metode <strong>LSB (Least Significant Bit)</strong>.</p>
+
+<div class="grid-2">
+  <form id="embedForm" class="card" autocomplete="off">
+    <label for="message">Pesan rahasia</label>
+    <textarea id="message" name="message" rows="5" required placeholder="Tulis pesan..."></textarea>
+    <div class="hint"><span id="msgCount">0</span> byte (UTF-8)</div>
+
+    <label for="password">Password</label>
+    <div class="pw-wrap">
+      <input type="password" id="password" name="password" required autocomplete="new-password">
+      <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
+    </div>
+
+    <label for="cover">Citra cover (PNG/BMP/JPG)</label>
+    <input type="file" id="cover" name="cover" accept="image/*" required>
+
+    <label for="ec">Level koreksi galat QR</label>
+    <select id="ec" name="ec">
+      <option value="L">L (~7%)</option>
+      <option value="M" selected>M (~15%)</option>
+      <option value="Q">Q (~25%)</option>
+      <option value="H">H (~30%)</option>
+    </select>
+
+    <details class="advanced">
+      <summary>Parameter lanjutan LSB</summary>
+      <div class="row">
+        <div>
+          <label for="mode">Mode LSB</label>
+          <select id="mode" name="mode">
+            <option value="auto">Otomatis (gray→gray, warna→RGB)</option>
+            <option value="gray">Grayscale</option>
+            <option value="R">Channel R</option>
+            <option value="G">Channel G</option>
+            <option value="B">Channel B</option>
+            <option value="RGB">RGB (3 bit/piksel)</option>
+          </select>
+        </div>
+        <div>
+          <label for="lsbScale">Skala (repetisi bit modul)</label>
+          <input type="number" id="lsbScale" name="scale" min="1" max="8" value="1">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="random_positions" name="random_positions" value="1">
+        Posisi piksel acak (PRNG dari kunci turunan password)</label>
+    </details>
+
+    <button type="submit" class="btn primary" id="btnEmbed">🔒 Enkripsi &amp; Sisipkan</button>
+    <div id="embedError" class="alert error" hidden></div>
+  </form>
+
+  <section class="card" id="metricsCard" hidden>
+    <h2>Metrik &amp; Informasi</h2>
+    <div class="metric-grid" id="metricGrid"></div>
+    <h3>Waktu tiap tahap</h3>
+    <div id="timingBars" class="bars"></div>
+    <div class="alert warn" id="jpegWarn"></div>
+    <a class="btn" href="{{ url_for('page_experiments') }}">📊 Lihat Perbandingan &amp; Uji di Halaman Pengujian</a>
+  </section>
+</div>
+
+<section class="card" id="resultCard" hidden>
+  <h2>Hasil</h2>
+  <div class="preview-grid">
+    <figure><img id="imgCover" alt="Citra cover"><figcaption>Cover Asli</figcaption></figure>
+    <figure><img id="imgQR" alt="QR Code" class="pixel"><figcaption>QR Code (payload)</figcaption></figure>
+    <figure><img id="imgStego" alt="Citra stego"><figcaption>Stego LSB (PNG)</figcaption></figure>
+    <figure><img id="imgDiff" alt="Selisih" class="pixel"><figcaption>Selisih ×80</figcaption></figure>
+  </div>
+  <div class="actions">
+    <a class="btn primary" id="dlStego" download="stego_lsb.png">⬇ Unduh Stego PNG</a>
+    <a class="btn" id="dlQR" download="qr.png">⬇ Unduh QR PNG</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/embed.js') }}"></script>{% endblock %}

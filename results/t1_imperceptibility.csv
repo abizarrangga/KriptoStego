@@ -1,0 +1,6 @@
+citra,ukuran,panjang_pesan,metode,versi_qr,payload_b64,mse,psnr_db,ssim
+"gunung bromo, pulau java - indonesia.jpeg",736x490,20,LSB,6,88,0.00082,78.9935,0.999994
+"gunung bromo, pulau java - indonesia.jpeg",736x490,50,LSB,8,128,0.001129,77.602,0.999992
+"gunung bromo, pulau java - indonesia.jpeg",736x490,100,LSB,10,196,0.001516,76.3243,0.99999
+"gunung bromo, pulau java - indonesia.jpeg",736x490,200,LSB,13,328,0.002216,74.6743,0.999985
+"gunung bromo, pulau java - indonesia.jpeg",736x490,400,LSB,19,596,0.004081,72.0234,0.999971

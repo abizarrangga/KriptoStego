@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}KriptoStego{% endblock %} — Pengamanan Pesan Berlapis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    // Terapkan tema tersimpan sebelum render agar tidak berkedip
+    (function () {
+      var t = localStorage.getItem("ks-theme") ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🔐</span>
+    <div>
+      <strong>KriptoStego</strong>
+      <small>AES-256-GCM · QR Code · Steganografi LSB</small>
+    </div>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  <nav id="mainNav">
+    <a href="{{ url_for('page_embed') }}" class="{{ 'active' if active=='embed' }}">Enkripsi &amp; Sisipkan</a>
+    <a href="{{ url_for('page_extract') }}" class="{{ 'active' if active=='extract' }}">Ekstrak &amp; Dekripsi</a>
+    <a href="{{ url_for('page_experiments') }}" class="{{ 'active' if active=='experiments' }}">Pengujian</a>
+    <a href="{{ url_for('page_about') }}" class="{{ 'active' if active=='about' }}">Tentang</a>
+    <button id="themeToggle" class="theme-btn" title="Ganti tema terang/gelap" aria-label="Ganti tema">🌓</button>
+  </nav>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  Perancangan Sistem Pengamanan Pesan Berlapis Menggunakan Enkripsi AES dan Penyisipan QR Code (LSB) pada Citra Digital ·
+  berjalan lokal di 127.0.0.1
+</footer>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Ekstrak & Dekripsi{% endblock %}
+{% block content %}
+<h1>Ekstrak &amp; Dekripsi (LSB)</h1>
+<p class="lead">Unggah citra stego PNG hasil penyisipan LSB dan masukkan password untuk memulihkan pesan asli.</p>
+
+<div class="grid-2">
+  <form id="extractForm" class="card" autocomplete="off">
+    <label for="stego">Citra stego (PNG)</label>
+    <input type="file" id="stego" name="stego" accept="image/*" required>
+    <img id="stegoPreview" class="thumb" alt="" hidden>
+
+    <label for="password">Password</label>
+    <div class="pw-wrap">
+      <input type="password" id="password" name="password" required autocomplete="off">
+      <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
+    </div>
+
+    <button type="submit" class="btn primary" id="btnExtract">🔓 Ekstrak &amp; Dekripsi</button>
+    <div id="extractError" class="alert error" hidden></div>
+  </form>
+
+  <section class="card" id="statusCard" hidden>
+    <h2>Status tiap lapis</h2>
+    <ol class="layers" id="layers"></ol>
+    <div id="msgBox" hidden>
+      <h3>Pesan asli</h3>
+      <pre id="plain" class="plain"></pre>
+      <div class="actions">
+        <button class="btn" id="copyBtn" type="button">📋 Salin</button>
+        <a class="btn" href="{{ url_for('page_experiments') }}">📊 Cek di Halaman Pengujian</a>
+      </div>
+    </div>
+    <figure id="qrFig" hidden>
+      <img id="qrImg" class="pixel qr-out" alt="QR hasil ekstraksi">
+      <figcaption>QR hasil ekstraksi</figcaption>
+    </figure>
+    <div id="timing" class="hint"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/extract.js') }}"></script>{% endblock %}
