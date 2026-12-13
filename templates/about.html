@@ -1,12 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Tentang{% endblock %}
+{% block title %}Tentang — CRYPTHIDE{% endblock %}
 {% block content %}
-<h1>Tentang Sistem</h1>
-<p class="lead">Sistem mengamankan pesan dengan tiga lapis: kriptografi (AES-256-GCM), pengodean (QR Code), dan
-  steganografi spasial (LSB). Penyerang harus menemukan citra stego, mengekstrak QR, dan memecahkan AES-256.</p>
-
 <section class="card">
-  <h2>Alur Pengirim</h2>
+  <div class="panel-header">
+    <div>
+      <span class="mode-kicker">ARSITEKTUR 3 LAPIS</span>
+      <h2 class="panel-title">Cara Kerja Sistem Pengamanan Berlapis</h2>
+    </div>
+    <span class="badge-chip">DOKUMENTASI</span>
+  </div>
+  <p class="lead">Sistem mengamankan pesan dengan tiga lapis: kriptografi (AES-256-GCM), pengodean (QR Code), dan
+    steganografi spasial (LSB). Penyerang harus menemukan citra stego, mengekstrak QR, dan memecahkan AES-256.</p>
+
+  <h3>Alur Pengirim</h3>
   <div class="flow">
     <div class="node in">Pesan + Password</div><div class="arrow">→</div>
     <div class="node l1">Lapis 1<br><b>AES-256-GCM</b><small>PBKDF2-SHA256 600k</small></div><div class="arrow">→</div>
@@ -14,7 +20,7 @@
     <div class="node l3">Lapis 3<br><b>Sisipkan LSB</b><small>Header KSQR + PRNG</small></div><div class="arrow">→</div>
     <div class="node out">Citra stego (PNG)</div>
   </div>
-  <h2>Alur Penerima</h2>
+  <h3>Alur Penerima</h3>
   <div class="flow">
     <div class="node in">Stego + Password</div><div class="arrow">→</div>
     <div class="node l3">Ekstrak LSB (Blind)<br><b>Rekonstruksi QR</b></div><div class="arrow">→</div>
@@ -24,7 +30,7 @@
   </div>
 </section>
 
-<div class="grid-2">
+<div class="grid-equal">
   <section class="card">
     <h2>Lapis 1 — AES-256-GCM</h2>
     <ul>

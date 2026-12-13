@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 baru/
 _backup_lama_*/
+_backup_ui_*/
+_preview/
+

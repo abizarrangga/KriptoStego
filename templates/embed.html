@@ -1,35 +1,104 @@
 {% extends "base.html" %}
-{% block title %}Enkripsi & Sisipkan{% endblock %}
+{% block title %}Enkripsi & Sisipkan — CRYPTHIDE{% endblock %}
 {% block content %}
-<h1>Enkripsi &amp; Sisipkan (LSB)</h1>
-<p class="lead">Pesan dienkripsi AES-256-GCM, dikodekan menjadi QR Code, lalu disisipkan ke citra cover menggunakan metode <strong>LSB (Least Significant Bit)</strong>.</p>
-
-<div class="grid-2">
-  <form id="embedForm" class="card" autocomplete="off">
-    <label for="message">Pesan rahasia</label>
-    <textarea id="message" name="message" rows="5" required placeholder="Tulis pesan..."></textarea>
-    <div class="hint"><span id="msgCount">0</span> byte (UTF-8)</div>
-
-    <label for="password">Password</label>
-    <div class="pw-wrap">
-      <input type="password" id="password" name="password" required autocomplete="new-password">
-      <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
+<div class="workspace-grid">
+  <!-- KIRI: KARTU INPUT BIRU -->
+  <form id="embedForm" class="card card-blue" autocomplete="off">
+    <div class="panel-header">
+      <div>
+        <span class="mode-kicker">MODE 01</span>
+        <h2 class="panel-title">Siapkan Rahasia</h2>
+      </div>
+      <span class="badge-chip">INPUT</span>
     </div>
 
-    <label for="cover">Citra cover (PNG/BMP/JPG)</label>
-    <input type="file" id="cover" name="cover" accept="image/*" required>
+    <label for="message" class="field-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>Pesan Rahasia</span>
+    </label>
+    <div class="textarea-wrap">
+      <textarea id="message" name="message" rows="5" required placeholder="Ketik pesan yang hanya boleh dibaca penerima..."></textarea>
+      <span class="char-counter"><span id="msgCount">0</span>/1200</span>
+    </div>
 
-    <label for="ec">Level koreksi galat QR</label>
-    <select id="ec" name="ec">
-      <option value="L">L (~7%)</option>
-      <option value="M" selected>M (~15%)</option>
-      <option value="Q">Q (~25%)</option>
-      <option value="H">H (~30%)</option>
+    <label for="encMethodView" class="field-label">
+      <span>Metode Enkripsi</span>
+    </label>
+    <select id="encMethodView" aria-label="Metode Enkripsi">
+      <option value="AES-256-GCM" selected>AES-256 — Standar modern (GCM + PBKDF2)</option>
     </select>
 
+    <div class="row">
+      <div>
+        <label for="password" class="field-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7.5" cy="15.5" r="4.5"/>
+            <path d="m21 2-9.6 9.6"/>
+            <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+          </svg>
+          <span>Secret Key</span>
+        </label>
+        <div class="pw-wrap">
+          <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="Kunci enkripsi">
+          <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
+        </div>
+        <div class="field-sub">Untuk mengenkripsi isi QR</div>
+      </div>
+
+      <div>
+        <label for="stegoPinView" class="field-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Stego Password</span>
+        </label>
+        <div class="pw-wrap">
+          <input type="password" id="stegoPinView" autocomplete="new-password" placeholder="Password stego (opsional)">
+          <button type="button" class="pw-eye" data-target="stegoPinView" aria-label="Tampilkan stego password">👁</button>
+        </div>
+        <div class="field-sub">Menentukan pola sebar bit</div>
+      </div>
+    </div>
+
+    <label for="cover" class="field-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span>Cover Image</span>
+    </label>
+    <div class="dropzone" id="coverDropzone">
+      <input type="file" id="cover" name="cover" accept="image/*" required>
+      <span class="dropzone-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </span>
+      <span class="dropzone-title">Klik untuk pilih gambar</span>
+      <span class="dropzone-sub">atau seret file ke area ini</span>
+      <span class="dropzone-file" id="coverFileName" hidden></span>
+    </div>
+    <div class="field-sub">PNG/JPG · Minimal disarankan 256 × 256 px</div>
+
     <details class="advanced">
-      <summary>Parameter lanjutan LSB</summary>
+      <summary>Pengaturan Lanjutan QR &amp; LSB</summary>
       <div class="row">
+        <div>
+          <label for="ec">Koreksi Galat QR</label>
+          <select id="ec" name="ec">
+            <option value="L">L (~7%)</option>
+            <option value="M" selected>M (~15%)</option>
+            <option value="Q">Q (~25%)</option>
+            <option value="H">H (~30%)</option>
+          </select>
+        </div>
         <div>
           <label for="mode">Mode LSB</label>
           <select id="mode" name="mode">
@@ -41,41 +110,91 @@
             <option value="RGB">RGB (3 bit/piksel)</option>
           </select>
         </div>
+      </div>
+      <div class="row">
         <div>
           <label for="lsbScale">Skala (repetisi bit modul)</label>
           <input type="number" id="lsbScale" name="scale" min="1" max="8" value="1">
         </div>
+        <div class="align-end">
+          <label class="check">
+            <input type="checkbox" id="random_positions" name="random_positions" value="1">
+            <span>Posisi piksel acak (PRNG)</span>
+          </label>
+        </div>
       </div>
-      <label class="check"><input type="checkbox" id="random_positions" name="random_positions" value="1">
-        Posisi piksel acak (PRNG dari kunci turunan password)</label>
     </details>
 
-    <button type="submit" class="btn primary" id="btnEmbed">🔒 Enkripsi &amp; Sisipkan</button>
+    <button type="submit" class="btn primary btn-cta btn-block" id="btnEmbed">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>PROSES ENKRIPSI &amp; SISIPKAN</span>
+      <span aria-hidden="true">→</span>
+    </button>
+
     <div id="embedError" class="alert error" hidden></div>
   </form>
 
-  <section class="card" id="metricsCard" hidden>
-    <h2>Metrik &amp; Informasi</h2>
-    <div class="metric-grid" id="metricGrid"></div>
-    <h3>Waktu tiap tahap</h3>
-    <div id="timingBars" class="bars"></div>
-    <div class="alert warn" id="jpegWarn"></div>
-    <a class="btn" href="{{ url_for('page_experiments') }}">📊 Lihat Perbandingan &amp; Uji di Halaman Pengujian</a>
+  <!-- KANAN: KARTU HASIL PUTIH DENGAN STEPPER -->
+  <section class="card output-panel">
+    <div class="stepper" id="embedStepper">
+      <div class="step-item" id="stepCipher">
+        <span class="step-num">1</span>
+        <span>CIPHER</span>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-item" id="stepQR">
+        <span class="step-num">2</span>
+        <span>QR CODE</span>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-item" id="stepStego">
+        <span class="step-num">3</span>
+        <span>STEGO</span>
+      </div>
+    </div>
+
+    <div class="result-canvas">
+      <!-- Placeholder sebelum proses dijalankan -->
+      <div class="empty-state" id="emptyEmbedState">
+        <div class="empty-icon-box" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <h3>Hasil akan muncul di sini</h3>
+        <p>Isi formulir dan jalankan proses untuk melihat ciphertext, QR Code, dan Stego-Image.</p>
+      </div>
+
+      <!-- Hasil Gambar -->
+      <div id="resultCard" hidden>
+        <div class="preview-grid">
+          <figure><img id="imgCover" alt="Citra cover"><figcaption>Cover Asli</figcaption></figure>
+          <figure><img id="imgQR" alt="QR Code" class="pixel"><figcaption>QR Code (Payload)</figcaption></figure>
+          <figure><img id="imgStego" alt="Citra stego"><figcaption>Stego LSB (PNG)</figcaption></figure>
+          <figure><img id="imgDiff" alt="Selisih" class="pixel"><figcaption>Selisih ×80</figcaption></figure>
+        </div>
+        <div class="actions">
+          <a class="btn primary" id="dlStego" download="stego_lsb.png">⬇ Unduh Stego PNG</a>
+          <a class="btn" id="dlQR" download="qr.png">⬇ Unduh QR PNG</a>
+          <a class="btn btn-blue" href="{{ url_for('page_experiments') }}">📊 Uji di Halaman Pengujian</a>
+        </div>
+      </div>
+
+      <!-- Hasil Metrik & Waktu -->
+      <div id="metricsCard" hidden style="margin-top: 1.1rem;">
+        <h3>Metrik Kualitas &amp; Kapasitas</h3>
+        <div class="metric-grid" id="metricGrid"></div>
+        <h3>Waktu Komputasi per Tahap</h3>
+        <div id="timingBars" class="bars"></div>
+        <div class="alert warn" id="jpegWarn"></div>
+      </div>
+    </div>
   </section>
 </div>
-
-<section class="card" id="resultCard" hidden>
-  <h2>Hasil</h2>
-  <div class="preview-grid">
-    <figure><img id="imgCover" alt="Citra cover"><figcaption>Cover Asli</figcaption></figure>
-    <figure><img id="imgQR" alt="QR Code" class="pixel"><figcaption>QR Code (payload)</figcaption></figure>
-    <figure><img id="imgStego" alt="Citra stego"><figcaption>Stego LSB (PNG)</figcaption></figure>
-    <figure><img id="imgDiff" alt="Selisih" class="pixel"><figcaption>Selisih ×80</figcaption></figure>
-  </div>
-  <div class="actions">
-    <a class="btn primary" id="dlStego" download="stego_lsb.png">⬇ Unduh Stego PNG</a>
-    <a class="btn" id="dlQR" download="qr.png">⬇ Unduh QR PNG</a>
-  </div>
-</section>
 {% endblock %}
 {% block scripts %}<script src="{{ url_for('static', filename='js/embed.js') }}"></script>{% endblock %}

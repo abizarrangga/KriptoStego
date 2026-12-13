@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Pengujian{% endblock %}
+{% block title %}Pengujian — CRYPTHIDE{% endblock %}
 {% block content %}
-<h1>Pengujian Sistem (LSB)</h1>
-<p class="lead">Terhubung langsung dengan sesi <strong>Enkripsi &amp; Sisipkan</strong> dan <strong>Ekstrak &amp; Dekripsi</strong> terakhir Anda, serta menjalankan evaluasi <strong>T1, T2, T3, dan T6</strong>.</p>
-
 <section class="card" id="sessionCard">
   <div class="card-head">
-    <h2>Perbandingan Langsung: Sesi Enkripsi &amp; Ekstrak Terakhir</h2>
+    <div>
+      <span class="mode-kicker">LABORATORIUM EVALUASI</span>
+      <h2 class="panel-title">Perbandingan Langsung: Sesi Enkripsi &amp; Ekstrak Terakhir</h2>
+    </div>
     <button class="btn small" id="btnReloadSession" type="button">↻ Segarkan Sesi</button>
   </div>
   <div id="sessionEmpty" class="hint">
@@ -14,14 +14,14 @@
     <a href="{{ url_for('page_embed') }}">Enkripsi &amp; Sisipkan</a> untuk melihat perbandingan langsung cover asli vs stego milik Anda di sini.
   </div>
   <div id="sessionContent" hidden>
-    <p class="hint" id="sessionMeta"></p>
-    <div class="preview-grid">
+    <p class="hint" id="sessionMeta" style="font-weight: 700; margin-bottom: 0.85rem;"></p>
+    <div class="preview-grid four-col">
       <figure><img id="sessCover" alt="Cover Asli"><figcaption>Cover Asli</figcaption></figure>
       <figure><img id="sessQR" alt="QR Code" class="pixel"><figcaption>QR Code</figcaption></figure>
       <figure><img id="sessStego" alt="Stego LSB"><figcaption>Stego LSB (PNG)</figcaption></figure>
       <figure><img id="sessDiff" alt="Selisih" class="pixel"><figcaption>Selisih ×80</figcaption></figure>
     </div>
-    <div class="grid-2" style="margin-top:1rem;">
+    <div class="grid-equal" style="margin-top:1.15rem;">
       <div>
         <h3>Metrik Imperceptibility &amp; Waktu Sesi</h3>
         <div class="metric-grid" id="sessMetrics"></div>
@@ -37,27 +37,34 @@
 </section>
 
 <form id="expForm" class="card">
-  <h2>Jalankan Pengujian Eksperimental (T1, T2, T3, T6)</h2>
+  <div class="panel-header">
+    <div>
+      <span class="mode-kicker">EKSPERIMEN OTOMATIS</span>
+      <h2 class="panel-title">Jalankan Pengujian (T1, T2, T3, T6)</h2>
+    </div>
+    <span class="badge-chip">BENCHMARK</span>
+  </div>
+
   <fieldset class="tests">
-    <legend>Pilih parameter pengujian</legend>
+    <legend>Pilih Parameter Pengujian</legend>
     <label class="check"><input type="checkbox" name="t" value="T1" checked> T1 Imperceptibility (MSE, PSNR, SSIM)</label>
     <label class="check"><input type="checkbox" name="t" value="T2" checked> T2 Keberhasilan ekstraksi &amp; BER</label>
     <label class="check"><input type="checkbox" name="t" value="T3" checked> T3 Waktu komputasi</label>
     <label class="check"><input type="checkbox" name="t" value="T6" checked> T6 Black-box fungsional</label>
   </fieldset>
 
-  <div id="activeCoverInfo" class="alert warn" style="margin-top:0.75rem;">
+  <div id="activeCoverInfo" class="alert warn" style="margin-top:0.85rem;">
     Belum ada citra dari halaman Enkripsi &amp; Sisipkan. Silakan sisipkan pesan terlebih dahulu di halaman
     <a href="{{ url_for('page_embed') }}">Enkripsi &amp; Sisipkan</a> sebelum menjalankan pengujian.
   </div>
 
-  <div class="row">
+  <div class="row" style="margin-top: 0.4rem;">
     <div>
       <label for="reps">Jumlah pengulangan (T2/T3)</label>
       <input type="number" id="reps" min="1" max="50" value="10">
     </div>
     <div class="align-end">
-      <button type="submit" class="btn primary" id="btnRun">▶ Jalankan Pengujian</button>
+      <button type="submit" class="btn primary btn-cta" id="btnRun" style="width:100%;">▶ JALANKAN PENGUJIAN</button>
     </div>
   </div>
   <p class="hint">Hasil disimpan ke <code>results/*.csv</code> dan <code>results/figures/*.png</code> (300 DPI).</p>

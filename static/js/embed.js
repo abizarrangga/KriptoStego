@@ -1,14 +1,71 @@
-/* Logika halaman Enkripsi & Sisipkan (LSB) */
+/* Logika UI halaman Enkripsi & Sisipkan (LSB) */
 (function () {
   var form = document.getElementById("embedForm");
   var msgEl = document.getElementById("message");
   var countEl = document.getElementById("msgCount");
   var errEl = document.getElementById("embedError");
   var btn = document.getElementById("btnEmbed");
+  var btnDefaultHtml = btn.innerHTML;
+
+  var coverInput = document.getElementById("cover");
+  var coverDropzone = document.getElementById("coverDropzone");
+  var coverFileName = document.getElementById("coverFileName");
+  var emptyState = document.getElementById("emptyEmbedState");
+
+  var stegoPinView = document.getElementById("stegoPinView");
+  var pwInput = document.getElementById("password");
+  var randCheck = document.getElementById("random_positions");
 
   msgEl.addEventListener("input", function () {
     countEl.textContent = new TextEncoder().encode(msgEl.value).length;
   });
+
+  // Jika pengguna mengisi Stego Password, aktifkan otomatis posisi piksel acak (PRNG)
+  // dan sinkronkan ke password utama bila Secret Key masih kosong
+  if (stegoPinView) {
+    stegoPinView.addEventListener("input", function () {
+      if (stegoPinView.value.trim().length > 0 && randCheck) {
+        randCheck.checked = true;
+      }
+    });
+  }
+
+  function updateCoverBadge() {
+    var f = coverInput.files && coverInput.files[0];
+    if (f) {
+      coverFileName.textContent = "📎 " + f.name;
+      coverFileName.hidden = false;
+    } else {
+      coverFileName.hidden = true;
+    }
+  }
+
+  coverInput.addEventListener("change", updateCoverBadge);
+
+  if (coverDropzone) {
+    ["dragenter", "dragover"].forEach(function (ev) {
+      coverDropzone.addEventListener(ev, function (e) {
+        e.preventDefault();
+        coverDropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      coverDropzone.addEventListener(ev, function () {
+        coverDropzone.classList.remove("dragover");
+      });
+    });
+  }
+
+  function setStepperDone(done) {
+    ["stepCipher", "stepQR", "stepStego"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle("done", done);
+    });
+    ["line1", "line2"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle("done", done);
+    });
+  }
 
   function fmt(v, digits) {
     if (v === null || v === undefined) return "∞";
@@ -49,9 +106,12 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (stegoPinView && !pwInput.value && stegoPinView.value) {
+      pwInput.value = stegoPinView.value;
+    }
     errEl.hidden = true;
     btn.disabled = true;
-    btn.textContent = "⏳ Memproses...";
+    btn.textContent = "⏳ MEMPROSES ENKRIPSI & LSB...";
 
     fetch("/api/encrypt-embed", { method: "POST", body: new FormData(form) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
@@ -59,9 +119,12 @@
         if (!res.ok || !res.d.ok) {
           errEl.textContent = res.d.error || "Terjadi kesalahan.";
           errEl.hidden = false;
+          setStepperDone(false);
           return;
         }
         var d = res.d;
+        if (emptyState) emptyState.hidden = true;
+        setStepperDone(true);
         renderMetrics(d);
         document.getElementById("imgCover").src = d.images.cover;
         document.getElementById("imgQR").src = d.images.qr;
@@ -77,7 +140,7 @@
       })
       .finally(function () {
         btn.disabled = false;
-        btn.textContent = "🔒 Enkripsi & Sisipkan";
+        btn.innerHTML = btnDefaultHtml;
       });
   });
 })();

@@ -1,41 +1,122 @@
 {% extends "base.html" %}
-{% block title %}Ekstrak & Dekripsi{% endblock %}
+{% block title %}Ekstrak & Dekripsi — CRYPTHIDE{% endblock %}
 {% block content %}
-<h1>Ekstrak &amp; Dekripsi (LSB)</h1>
-<p class="lead">Unggah citra stego PNG hasil penyisipan LSB dan masukkan password untuk memulihkan pesan asli.</p>
-
-<div class="grid-2">
-  <form id="extractForm" class="card" autocomplete="off">
-    <label for="stego">Citra stego (PNG)</label>
-    <input type="file" id="stego" name="stego" accept="image/*" required>
-    <img id="stegoPreview" class="thumb" alt="" hidden>
-
-    <label for="password">Password</label>
-    <div class="pw-wrap">
-      <input type="password" id="password" name="password" required autocomplete="off">
-      <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
+<div class="workspace-grid">
+  <!-- KIRI: KARTU INPUT BIRU -->
+  <form id="extractForm" class="card card-blue" autocomplete="off">
+    <div class="panel-header">
+      <div>
+        <span class="mode-kicker">MODE 02</span>
+        <h2 class="panel-title">Bongkar Rahasia</h2>
+      </div>
+      <span class="badge-chip">INPUT</span>
     </div>
 
-    <button type="submit" class="btn primary" id="btnExtract">🔓 Ekstrak &amp; Dekripsi</button>
+    <label for="stego" class="field-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span>Stego Image (PNG)</span>
+    </label>
+    <div class="dropzone" id="stegoDropzone">
+      <input type="file" id="stego" name="stego" accept="image/*" required>
+      <span class="dropzone-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </span>
+      <span class="dropzone-title">Klik untuk pilih Stego-Image</span>
+      <span class="dropzone-sub">atau seret file PNG ke area ini</span>
+      <span class="dropzone-file" id="stegoFileName" hidden></span>
+      <img id="stegoPreview" class="thumb" alt="" hidden>
+    </div>
+    <div class="field-sub">Gunakan file PNG asli hasil penyisipan LSB</div>
+
+    <label for="password" class="field-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="7.5" cy="15.5" r="4.5"/>
+        <path d="m21 2-9.6 9.6"/>
+        <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+      </svg>
+      <span>Secret Key / Password</span>
+    </label>
+    <div class="pw-wrap">
+      <input type="password" id="password" name="password" required autocomplete="off" placeholder="Masukkan kunci dekripsi">
+      <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
+    </div>
+    <div class="field-sub">Kunci untuk mengekstrak pola bit &amp; membuka segel AES-256-GCM</div>
+
+    <button type="submit" class="btn primary btn-cta btn-block" id="btnExtract">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+      </svg>
+      <span>PROSES EKSTRAK &amp; DEKRIPSI</span>
+      <span aria-hidden="true">→</span>
+    </button>
+
     <div id="extractError" class="alert error" hidden></div>
   </form>
 
-  <section class="card" id="statusCard" hidden>
-    <h2>Status tiap lapis</h2>
-    <ol class="layers" id="layers"></ol>
-    <div id="msgBox" hidden>
-      <h3>Pesan asli</h3>
-      <pre id="plain" class="plain"></pre>
-      <div class="actions">
-        <button class="btn" id="copyBtn" type="button">📋 Salin</button>
-        <a class="btn" href="{{ url_for('page_experiments') }}">📊 Cek di Halaman Pengujian</a>
+  <!-- KANAN: KARTU HASIL PUTIH DENGAN STEPPER -->
+  <section class="card output-panel">
+    <div class="stepper" id="extractStepper">
+      <div class="step-item" id="stepExtLsb">
+        <span class="step-num">1</span>
+        <span>STEGO LSB</span>
+      </div>
+      <div class="step-line" id="extLine1"></div>
+      <div class="step-item" id="stepExtQr">
+        <span class="step-num">2</span>
+        <span>QR CODE</span>
+      </div>
+      <div class="step-line" id="extLine2"></div>
+      <div class="step-item" id="stepExtAes">
+        <span class="step-num">3</span>
+        <span>PLAINTEXT</span>
       </div>
     </div>
-    <figure id="qrFig" hidden>
-      <img id="qrImg" class="pixel qr-out" alt="QR hasil ekstraksi">
-      <figcaption>QR hasil ekstraksi</figcaption>
-    </figure>
-    <div id="timing" class="hint"></div>
+
+    <div class="result-canvas">
+      <div class="empty-state" id="emptyExtractState">
+        <div class="empty-icon-box" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <rect x="8" y="8" width="8" height="8" rx="1"/>
+          </svg>
+        </div>
+        <h3>Pesan rahasia akan muncul di sini</h3>
+        <p>Unggah Stego-Image PNG dan masukkan Secret Key untuk memulihkan QR Code serta pesan asli.</p>
+      </div>
+
+      <div id="statusCard" hidden>
+        <h3>Status Verifikasi 3 Lapis</h3>
+        <ol class="layers" id="layers"></ol>
+
+        <div id="msgBox" hidden>
+          <h3>Pesan Asli Terdekripsi</h3>
+          <pre id="plain" class="plain"></pre>
+          <div class="actions">
+            <button class="btn primary" id="copyBtn" type="button">📋 Salin Pesan</button>
+            <a class="btn btn-blue" href="{{ url_for('page_experiments') }}">📊 Cek di Halaman Pengujian</a>
+          </div>
+        </div>
+
+        <figure id="qrFig" hidden style="margin-top: 1rem; max-width: 220px;">
+          <img id="qrImg" class="pixel qr-out" alt="QR hasil ekstraksi">
+          <figcaption>QR Code Hasil Ekstraksi</figcaption>
+        </figure>
+
+        <div id="timing" class="hint" style="margin-top: 0.75rem; font-weight: 700;"></div>
+      </div>
+    </div>
   </section>
 </div>
 {% endblock %}

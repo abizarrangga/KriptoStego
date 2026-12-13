@@ -1,17 +1,63 @@
-/* Logika halaman Ekstrak & Dekripsi (LSB) */
+/* Logika UI halaman Ekstrak & Dekripsi (LSB) */
 (function () {
   var form = document.getElementById("extractForm");
   var fileEl = document.getElementById("stego");
+  var dropzone = document.getElementById("stegoDropzone");
+  var fileNameEl = document.getElementById("stegoFileName");
   var preview = document.getElementById("stegoPreview");
+  var emptyState = document.getElementById("emptyExtractState");
   var errEl = document.getElementById("extractError");
   var btn = document.getElementById("btnExtract");
+  var btnDefaultHtml = btn.innerHTML;
 
   fileEl.addEventListener("change", function () {
     var f = fileEl.files && fileEl.files[0];
-    if (!f) { preview.hidden = true; return; }
+    if (!f) {
+      preview.hidden = true;
+      if (fileNameEl) fileNameEl.hidden = true;
+      return;
+    }
+    if (fileNameEl) {
+      fileNameEl.textContent = "📎 " + f.name;
+      fileNameEl.hidden = false;
+    }
     preview.src = URL.createObjectURL(f);
     preview.hidden = false;
   });
+
+  if (dropzone) {
+    ["dragenter", "dragover"].forEach(function (ev) {
+      dropzone.addEventListener(ev, function (e) {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      dropzone.addEventListener(ev, function () {
+        dropzone.classList.remove("dragover");
+      });
+    });
+  }
+
+  function updateExtractStepper(layers) {
+    var s1 = document.getElementById("stepExtLsb");
+    var s2 = document.getElementById("stepExtQr");
+    var s3 = document.getElementById("stepExtAes");
+    var l1 = document.getElementById("extLine1");
+    var l2 = document.getElementById("extLine2");
+    if (!layers || !s1 || !s2 || !s3) return;
+
+    function applyState(el, stateObj) {
+      el.classList.remove("done", "fail");
+      if (stateObj && stateObj.ok) el.classList.add("done");
+      else if (stateObj && stateObj.msg) el.classList.add("fail");
+    }
+    applyState(s1, layers.ekstraksi);
+    applyState(s2, layers.qr);
+    applyState(s3, layers.dekripsi);
+    if (l1) l1.classList.toggle("done", !!(layers.ekstraksi && layers.ekstraksi.ok));
+    if (l2) l2.classList.toggle("done", !!(layers.qr && layers.qr.ok));
+  }
 
   document.getElementById("copyBtn").addEventListener("click", function () {
     var text = document.getElementById("plain").textContent;
@@ -22,7 +68,7 @@
     e.preventDefault();
     errEl.hidden = true;
     btn.disabled = true;
-    btn.textContent = "⏳ Memproses...";
+    btn.textContent = "⏳ MEMBONGKAR STEGO & DEKRIPSI...";
 
     fetch("/api/extract-decrypt", { method: "POST", body: new FormData(form) })
       .then(function (r) { return r.json(); })
@@ -32,6 +78,9 @@
           errEl.hidden = false;
           return;
         }
+        if (emptyState) emptyState.hidden = true;
+        updateExtractStepper(d.layers);
+
         var order = [
           ["ekstraksi", "Lapis 3 — Ekstraksi Bit & Header"],
           ["qr", "Lapis 2 — Pembacaan QR Code"],
@@ -72,7 +121,7 @@
       })
       .finally(function () {
         btn.disabled = false;
-        btn.textContent = "🔓 Ekstrak & Dekripsi";
+        btn.innerHTML = btnDefaultHtml;
       });
   });
 })();
