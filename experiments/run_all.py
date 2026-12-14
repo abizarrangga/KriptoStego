@@ -267,7 +267,7 @@ def run_t6(samples, progress=None) -> list[dict]:
     _write_csv("t6_blackbox.csv",
                ["skenario", "input", "output_diharapkan", "output_aktual", "hasil"], rows)
     if progress:
-        progress(1.0, "T6 Black-box selesai")
+        progress(1.0, "T4 Black-box selesai")
     return rows
 
 

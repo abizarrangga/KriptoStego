@@ -1,4 +1,4 @@
-/* Logika halaman Pengujian (terhubung sesi Enkripsi & Ekstrak + T1, T2, T3, T6) */
+/* Logika halaman Pengujian (terhubung sesi Enkripsi & Ekstrak + T1, T2, T3, T4) */
 (function () {
   var form = document.getElementById("expForm");
   var btnRun = document.getElementById("btnRun");
