@@ -12,23 +12,9 @@
   var coverFileName = document.getElementById("coverFileName");
   var emptyState = document.getElementById("emptyEmbedState");
 
-  var stegoPinView = document.getElementById("stegoPinView");
-  var pwInput = document.getElementById("password");
-  var randCheck = document.getElementById("random_positions");
-
   msgEl.addEventListener("input", function () {
     countEl.textContent = new TextEncoder().encode(msgEl.value).length;
   });
-
-  // Jika pengguna mengisi Stego Password, aktifkan otomatis posisi piksel acak (PRNG)
-  // dan sinkronkan ke password utama bila Secret Key masih kosong
-  if (stegoPinView) {
-    stegoPinView.addEventListener("input", function () {
-      if (stegoPinView.value.trim().length > 0 && randCheck) {
-        randCheck.checked = true;
-      }
-    });
-  }
 
   function updateCoverBadge() {
     var f = coverInput.files && coverInput.files[0];
@@ -106,9 +92,6 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (stegoPinView && !pwInput.value && stegoPinView.value) {
-      pwInput.value = stegoPinView.value;
-    }
     errEl.hidden = true;
     btn.disabled = true;
     btn.textContent = "⏳ MEMPROSES ENKRIPSI & LSB...";

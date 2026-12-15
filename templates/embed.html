@@ -31,37 +31,20 @@
       <option value="AES-256-GCM" selected>AES-256 — Standar modern (GCM + PBKDF2)</option>
     </select>
 
-    <div class="row">
-      <div>
-        <label for="password" class="field-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="7.5" cy="15.5" r="4.5"/>
-            <path d="m21 2-9.6 9.6"/>
-            <path d="m15.5 7.5 3 3L22 7l-3-3"/>
-          </svg>
-          <span>Secret Key</span>
-        </label>
-        <div class="pw-wrap">
-          <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="Kunci enkripsi">
-          <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
-        </div>
-        <div class="field-sub">Untuk mengenkripsi isi QR</div>
+    <div>
+      <label for="password" class="field-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="7.5" cy="15.5" r="4.5"/>
+          <path d="m21 2-9.6 9.6"/>
+          <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+        </svg>
+        <span>Secret Key</span>
+      </label>
+      <div class="pw-wrap">
+        <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="Kunci enkripsi">
+        <button type="button" class="pw-eye" data-target="password" aria-label="Tampilkan password">👁</button>
       </div>
-
-      <div>
-        <label for="stegoPinView" class="field-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
-          <span>Stego Password</span>
-        </label>
-        <div class="pw-wrap">
-          <input type="password" id="stegoPinView" autocomplete="new-password" placeholder="Password stego (opsional)">
-          <button type="button" class="pw-eye" data-target="stegoPinView" aria-label="Tampilkan stego password">👁</button>
-        </div>
-        <div class="field-sub">Menentukan pola sebar bit</div>
-      </div>
+      <div class="field-sub">Untuk mengenkripsi isi QR. Jika opsi &ldquo;Posisi piksel acak&rdquo; aktif, kunci ini juga menentukan pola sebar bit LSB.</div>
     </div>
 
     <label for="cover" class="field-label">
@@ -119,7 +102,7 @@
         <div class="align-end">
           <label class="check">
             <input type="checkbox" id="random_positions" name="random_positions" value="1">
-            <span>Posisi piksel acak (PRNG)</span>
+            <span>Posisi piksel acak (PRNG, seed dari Secret Key)</span>
           </label>
         </div>
       </div>
