@@ -26,7 +26,7 @@ KriptoStego/
 │   ├── attacks.py           # Utilitas simulasi distorsi citra
 │   └── pipeline.py          # Integrasi alur pengirim & penerima (LSB)
 ├── experiments/
-│   └── run_all.py           # Pengujian T1, T2, T3, T6 -> results/*.csv + grafik 300 DPI
+│   └── run_all.py           # Pengujian T1, T2, T3, T4 -> results/*.csv + grafik 300 DPI
 ├── templates/ & static/     # UI HTML/CSS/vanilla JS (Bahasa Indonesia, dark/light)
 ├── tests/                   # Unit & integration test (pytest)
 ├── samples/                 # Citra cover uji (256x256 & 512x512)
@@ -55,7 +55,7 @@ Halaman yang tersedia:
 2. `/ekstrak` — **Ekstrak & Dekripsi (LSB)**: status per lapis (3→2→1), QR hasil ekstraksi, dan pesan asli.
 3. `/pengujian` — **Pengujian**:
    - **Terhubung langsung dengan sesi Enkripsi & Ekstrak terakhir** (di memori RAM): langsung menampilkan perbandingan Cover Asli vs Stego LSB, Selisih ×80, Histogram Cover vs Stego, metrik sesi, dan status ekstraksi terakhir.
-   - Menjalankan pengujian **T1 (Imperceptibility)**, **T2 (Ekstraksi & BER)**, **T3 (Waktu Komputasi)**, dan **T6 (Black-box)** memakai citra cover dari sesi Enkripsi terakhir Anda atau citra di folder `samples/`.
+   - Menjalankan pengujian **T1 (Imperceptibility)**, **T2 (Ekstraksi & BER)**, **T3 (Waktu Komputasi)**, dan **T4 (Black-box)** memakai citra cover dari sesi Enkripsi terakhir Anda atau citra di folder `samples/`.
 4. `/tentang` — **Tentang**: penjelasan alur 3 lapis.
 
 ---
@@ -66,12 +66,12 @@ Halaman yang tersedia:
 # Unit & integration test
 pytest -v
 
-# Eksperimen T1, T2, T3, T6 (CLI)
-python experiments/run_all.py --reps 10 --tests T1,T2,T3,T6
+# Eksperimen T1, T2, T3, T4 (CLI)
+python experiments/run_all.py --reps 10 --tests T1,T2,T3,T4
 ```
 
 Keluaran di `results/`:
-- `t1_imperceptibility.csv`, `t2_extraction.csv`, `t3_timing.csv`, `t6_blackbox.csv`
+- `t1_imperceptibility.csv`, `t2_extraction.csv`, `t3_timing.csv`, `t4_blackbox.csv`
 - `results/figures/fig_side_by_side.png`, `fig_histogram.png`, `fig_psnr_vs_length.png`, `fig_time_breakdown.png` (300 DPI).
 
 ---

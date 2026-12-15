@@ -7,7 +7,7 @@ Pembangkit gambar diagram (300 DPI) dan dokumen PDF lengkap KriptoStego (10 hala
 5. Flowchart Proses Penerima (LSB)
 6. Tabel Fitur, Teknologi/Library & Fungsinya (1/2: Modul Core)
 7. Tabel Fitur, Teknologi/Library & Fungsinya (2/2: Web, API, Pengujian & Keamanan)
-8. Tabel Pengujian (T1, T2, T3, T6), Cara Pengujian & Rumus Perhitungan
+8. Tabel Pengujian (T1, T2, T3, T4), Cara Pengujian & Rumus Perhitungan
 9. Alur Sistem Berdasarkan Urutan Kodingan (1/2: Pengirim & Penerima)
 10. Alur Sistem Berdasarkan Urutan Kodingan (2/2: Pengujian, Sesi RAM & Peta File)
 """
@@ -177,7 +177,7 @@ def build_cover(pdf: PdfPages, total_pages: int):
         ("Hal. 5", "Flowchart Proses Penerima (Ekstraksi Blind LSB → Decode QR → Dekripsi AES)"),
         ("Hal. 6", "Daftar Fitur, Teknologi/Library, dan Fungsinya — Bagian 1 (Modul Core)"),
         ("Hal. 7", "Daftar Fitur, Teknologi/Library, dan Fungsinya — Bagian 2 (Web, API & Uji)"),
-        ("Hal. 8", "Tabel Pengujian (T1, T2, T3, T6), Cara Pengujian & Rumus Perhitungan"),
+        ("Hal. 8", "Tabel Pengujian (T1, T2, T3, T4), Cara Pengujian & Rumus Perhitungan"),
         ("Hal. 9", "Alur Eksekusi Sistem Berdasarkan Urutan Kodingan (1/2: Pengirim & Penerima)"),
         ("Hal. 10", "Alur Eksekusi Sistem Berdasarkan Urutan Kodingan (2/2: Pengujian & Peta File)"),
     ]
@@ -190,7 +190,7 @@ def build_cover(pdf: PdfPages, total_pages: int):
     _section_group(ax, 6, 9.5, 88, 10.5, "Karakteristik Operasional", fc=C_BG_LIGHT, ec=C_BORDER)
     ax.text(8, 15.0, "• 100% lokal di http://127.0.0.1:5000 (tanpa internet/CDN); password & pesan hanya di memori RAM.",
             fontsize=8.0, color=C_SLATE)
-    ax.text(8, 11.8, "• Pengujian T1/T2/T3/T6 langsung terhubung ke sesi Enkripsi & Ekstrak Anda; terverifikasi 60 uji pytest.",
+    ax.text(8, 11.8, "• Pengujian T1/T2/T3/T4 langsung terhubung ke sesi Enkripsi & Ekstrak Anda; terverifikasi 60 uji pytest.",
             fontsize=8.0, color=C_SLATE)
 
     pdf.savefig(fig)
@@ -210,7 +210,7 @@ def draw_architecture_ax(ax, y_top=128.0):
          fc="#ffffff", ec=C_BLUE, title_size=8.0, sub_size=6.8)
     _box(ax, 29.5, 103.5, 19, 12.5, "Ekstrak &\nDekripsi (/ekstrak)", "Upload stego, status\nper lapis & pesan asli",
          fc="#ffffff", ec=C_BLUE, title_size=8.0, sub_size=6.8)
-    _box(ax, 50.5, 103.5, 19, 12.5, "Pengujian\n(/pengujian)", "Sesi Enkripsi/Ekstrak,\nT1, T2, T3, T6 & CSV",
+    _box(ax, 50.5, 103.5, 19, 12.5, "Pengujian\n(/pengujian)", "Sesi Enkripsi/Ekstrak,\nT1, T2, T3, T4 & CSV",
          fc="#ffffff", ec=C_BLUE, title_size=8.0, sub_size=6.8)
     _box(ax, 71.5, 103.5, 20, 12.5, "Tentang (/tentang)\n& Tema UI", "Alur 3 lapis,\nDark/Light Mode",
          fc="#ffffff", ec=C_BLUE, title_size=8.0, sub_size=6.8)
@@ -252,10 +252,10 @@ def draw_architecture_ax(ax, y_top=128.0):
          "Cover & pengaturan dari\nsesi Enkripsi & Sisipkan\nAnda (RAM)",
          fc="#ffffff", ec=C_AMBER, title_size=7.8, sub_size=6.7)
     _box(ax, 36.5, 13.5, 26, 13, "Modul Pengujian LSB",
-         "experiments/run_all.py\nT1 Imperceptibility, T2 BER,\nT3 Waktu, T6 Black-box",
+         "experiments/run_all.py\nT1 Imperceptibility, T2 BER,\nT3 Waktu, T4 Black-box",
          fc="#ffffff", ec=C_AMBER, title_size=7.8, sub_size=6.7)
     _box(ax, 65.5, 13.5, 26, 13, "Keluaran (results/)",
-         "4 Tabel CSV (t1,t2,t3,t6)\n4 Grafik 300 DPI\n(matplotlib Agg)",
+         "4 Tabel CSV (t1,t2,t3,t4)\n4 Grafik 300 DPI\n(matplotlib Agg)",
          fc="#ffffff", ec=C_AMBER, title_size=7.8, sub_size=6.7)
 
     _arrow(ax, 33.8, 20, 36.2, 20, color=C_AMBER)
@@ -301,7 +301,7 @@ def draw_design_flow_ax(ax, y_top=128.0):
 
     steps_row2 = [
         ("6. Dokumentasi\n& Laporan", "4 tabel CSV, 4 grafik\n300 DPI, diagram\nMermaid & PDF", C_BLUE_BG, C_BLUE),
-        ("5. Eksperimen\nT1, T2, T3, T6", "Imperceptibility, BER,\nwaktu komputasi &\nblack-box fungsional", C_RED_BG, C_RED),
+        ("5. Eksperimen\nT1, T2, T3, T4", "Imperceptibility, BER,\nwaktu komputasi &\nblack-box fungsional", C_RED_BG, C_RED),
         ("4. Integrasi Web\nLokal & Sesi", "Flask 127.0.0.1,\n4 halaman UI (ID),\nsesi RAM → Pengujian", C_AMBER_BG, C_AMBER),
     ]
     for (t, s, fc, ec), x in zip(steps_row2, xs):
@@ -563,13 +563,13 @@ def build_feature_pages(pdf: PdfPages, total_pages: int):
          "Antarmuka penerima LSB: upload citra stego PNG & password. Menampilkan status tiap lapis (Lapis 3 -> 2 -> 1), pesan error spesifik di lapis gagal, QR hasil ekstraksi, tombol salin pesan, serta memperbarui status ekstraksi di RAM."],
         ["Halaman Pengujian & Sesi Langsung (/pengujian & /api/experiments/*)",
          "Flask, threading, matplotlib (histogram sesi), Vanilla JS",
-         "Terhubung langsung ke sesi Enkripsi & Ekstrak terakhir di RAM: menampilkan perbandingan Cover Asli vs Stego LSB, Selisih x80, Histogram, metrik, dan status ekstraksi. Menjalankan pengujian T1, T2, T3, T6 memakai citra cover dari inputan Anda."],
+         "Terhubung langsung ke sesi Enkripsi & Ekstrak terakhir di RAM: menampilkan perbandingan Cover Asli vs Stego LSB, Selisih x80, Histogram, metrik, dan status ekstraksi. Menjalankan pengujian T1, T2, T3, T4 memakai citra cover dari inputan Anda."],
         ["Halaman Tentang & Tema UI (/tentang, base.html, style.css)",
          "HTML5, CSS3 (Custom Properties), Vanilla JS (localStorage)",
          "Menyajikan penjelasan alur 3 lapis dan diagram visual tanpa library eksternal. Mendukung mode terang/gelap dan tata letak responsif desktop/seluler."],
-        ["Modul Pengujian T1, T2, T3, T6 (experiments/run_all.py)",
+        ["Modul Pengujian T1, T2, T3, T4 (experiments/run_all.py)",
          "matplotlib (Agg, 300 DPI), csv, argparse, NumPy",
-         "Menjalankan 4 parameter evaluasi LSB secara otomatis memakai citra cover dari sesi Anda: menghasilkan 4 file CSV (t1, t2, t3, t6) dan 4 grafik 300 DPI berlabel Bahasa Indonesia."],
+         "Menjalankan 4 parameter evaluasi LSB secara otomatis memakai citra cover dari sesi Anda: menghasilkan 4 file CSV (t1, t2, t3, t4) dan 4 grafik 300 DPI berlabel Bahasa Indonesia."],
         ["Keamanan Lokal & Unit Test (app.py, tests/*.py)",
          "Flask (host 127.0.0.1), pytest (60 test cases)",
          "Server hanya bind ke localhost, tanpa URL/CDN eksternal, password & pesan tidak pernah disimpan ke disk/log. Seluruh modul core, API, koneksi sesi, dan aturan tanpa CDN terverifikasi 60 uji pytest."],
@@ -588,7 +588,7 @@ def build_feature_pages(pdf: PdfPages, total_pages: int):
     fig, ax = _new_page(7, total_pages, "Daftar Fitur (2/2)")
     ax.text(6, 129.0, "Daftar Fitur Sistem, Teknologi & Fungsinya (2/2 — Web, API & Uji)",
             fontsize=12.5, fontweight="bold", color=C_NAVY)
-    ax.text(6, 125.6, "Rincian antarmuka lokal, REST API, koneksi sesi RAM, modul pengujian T1/T2/T3/T6, dan keamanan",
+    ax.text(6, 125.6, "Rincian antarmuka lokal, REST API, koneksi sesi RAM, modul pengujian T1/T2/T3/T4, dan keamanan",
             fontsize=8.2, color=C_MUTED)
     _draw_table(ax, 122.0, [6, 29, 53, 94], ["Fitur / Modul", "Teknologi / Library", "Fungsi & Cara Kerja"],
                 rows_part2, [23, 24, 48], [C_NAVY, C_BLUE, "#0f172a"], line_h=2.2)
@@ -599,7 +599,7 @@ def build_feature_pages(pdf: PdfPages, total_pages: int):
 # ----------------- Halaman 8: Tabel Pengujian, Metode & Rumus Perhitungan ---
 def build_testing_page(pdf: PdfPages, total_pages: int):
     fig, ax = _new_page(8, total_pages, "Tabel Pengujian & Rumus")
-    ax.text(6, 129.2, "Tabel Pengujian Sistem (T1, T2, T3, T6) & Rumus Perhitungan",
+    ax.text(6, 129.2, "Tabel Pengujian Sistem (T1, T2, T3, T4) & Rumus Perhitungan",
             fontsize=12.5, fontweight="bold", color=C_NAVY)
     ax.text(6, 125.8, "Seluruh pengujian di /pengujian dijalankan menggunakan citra cover & pengaturan LSB dari sesi Enkripsi Anda",
             fontsize=8.1, color=C_MUTED)
@@ -614,7 +614,7 @@ def build_testing_page(pdf: PdfPages, total_pages: int):
         ["T3 — Waktu Komputasi\n(t3_timing.csv)",
          "Mengukur durasi tiap tahap dengan timer resolusi tinggi time.perf_counter() dalam milidetik sepanjang seluruh pengulangan T2 (6 tahap + total).",
          "Rata-rata (ms) dan simpangan baku sampel (std_ms) per tahap + grafik fig_time_breakdown.png."],
-        ["T6 — Black-Box Fungsional\n(t6_blackbox.csv)",
+        ["T4 — Black-Box Fungsional\n(t4_blackbox.csv)",
          "Menjalankan 7 skenario otomatis via Flask test_client(): Normal LSB, Password salah, Pesan kosong, Pesan terlalu panjang, File bukan gambar, Stego palsu, Cover 16x16.",
          "Tabel perbandingan output diharapkan vs aktual serta status LULUS / GAGAL untuk setiap skenario."],
     ]
@@ -746,11 +746,11 @@ def build_code_flow_pages(pdf: PdfPages, total_pages: int):
         ("static/js/experiments.js → app.py", "loadSession() → GET /api/experiments/session",
          "Saat /pengujian dibuka, browser mengambil ringkasan _last_session (cover, QR, stego, selisih, histogram, metrik, status ekstrak) dari RAM."),
         ("static/js/experiments.js → app.py", "POST /api/experiments/run → api_experiments_run()",
-         "Menerima pilihan tes (T1, T2, T3, T6) & jumlah ulangan, mengambil snapshot citra cover & opsi LSB dari _last_session['embed']."),
+         "Menerima pilihan tes (T1, T2, T3, T4) & jumlah ulangan, mengambil snapshot citra cover & opsi LSB dari _last_session['embed']."),
         ("app.py", "threading.Thread(target=_run_job)",
          "Menjalankan experiments/run_all.py::run() di background thread agar browser tidak freeze dan bisa melacak progress real-time."),
-        ("experiments/run_all.py", "run_t1() → run_t2_t3() → run_t6() → make_figures()",
-         "Menjalankan pengujian memakai citra sesi Anda, menulis t1/t2/t3/t6 CSV ke results/ dan 4 grafik 300 DPI ke results/figures/."),
+        ("experiments/run_all.py", "run_t1() → run_t2_t3() → run_t4() → make_figures()",
+         "Menjalankan pengujian memakai citra sesi Anda, menulis t1/t2/t3/t4 CSV ke results/ dan 4 grafik 300 DPI ke results/figures/."),
         ("static/js/experiments.js → app.py", "pollStatus() → GET /status → GET /results",
          "Browser mengecek /api/experiments/status tiap 1 detik untuk update progress bar; saat selesai otomatis memuat tabel CSV & grafik PNG."),
     ]
@@ -767,7 +767,7 @@ def build_code_flow_pages(pdf: PdfPages, total_pages: int):
         ["core/qr_module.py", "Lapis 2: generate_qr (segno), decode_qr (OpenCV/pyzbar), hitung versi & kapasitas."],
         ["core/embed_lsb.py", "Lapis 3: header KSQR + CRC-16, embed/extract LSB blind, mode kanal, skala & PRNG."],
         ["core/metrics.py & pipeline.py", "Perhitungan MSE, PSNR, SSIM, BER serta orkestrasi 3 lapis & timer tiap tahap."],
-        ["experiments/run_all.py", "Runner T1, T2, T3, T6 -> CSV & 4 grafik 300 DPI (dipanggil dari UI maupun CLI)."],
+        ["experiments/run_all.py", "Runner T1, T2, T3, T4 -> CSV & 4 grafik 300 DPI (dipanggil dari UI maupun CLI)."],
         ["templates/ & static/", "Antarmuka web Bahasa Indonesia (HTML/CSS/Vanilla JS, tanpa CDN eksternal)."],
         ["tests/*.py", "60 unit & integration test (pytest) termasuk cek tanpa URL eksternal & koneksi sesi."],
     ]

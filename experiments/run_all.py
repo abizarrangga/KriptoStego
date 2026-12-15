@@ -1,12 +1,12 @@
 """
-Modul pengujian (T1, T2, T3, T6) khusus metode LSB (AES-256-GCM + QR Code + LSB).
+Modul pengujian (T1, T2, T3, T4) khusus metode LSB (AES-256-GCM + QR Code + LSB).
 
 Menyimpan hasil tabel ke ``results/*.csv`` dan grafik 300 DPI
 (label Bahasa Indonesia) ke ``results/figures/*.png``.
 
 Penggunaan CLI:
     python experiments/run_all.py
-    python experiments/run_all.py --reps 10 --tests T1,T2,T3,T6
+    python experiments/run_all.py --reps 10 --tests T1,T2,T3,T4
 """
 from __future__ import annotations
 
@@ -187,9 +187,9 @@ def run_t2_t3(samples, reps: int = 10, do_t2: bool = True, do_t3: bool = True,
     return t2_recs, t3_recs
 
 
-# ------------------------------------------------- T6: Black-box fungsional --
-def run_t6(samples, progress=None) -> list[dict]:
-    """T6: Pengujian fungsional black-box (LSB) melalui Flask test client."""
+# ------------------------------------------------- T4: Black-box fungsional --
+def run_t4(samples, progress=None) -> list[dict]:
+    """T4: Pengujian fungsional black-box (LSB) melalui Flask test client."""
     import app as web
     web.app.config["TESTING"] = True
     client = web.app.test_client()
@@ -264,7 +264,7 @@ def run_t6(samples, progress=None) -> list[dict]:
     rows.append(["Cover terlalu kecil", "Citra 16x16 piksel", "Ditolak (kapasitas kurang)",
                  r.get_json().get("error", ""), "LULUS" if ok else "GAGAL"])
 
-    _write_csv("t6_blackbox.csv",
+    _write_csv("t4_blackbox.csv",
                ["skenario", "input", "output_diharapkan", "output_aktual", "hasil"], rows)
     if progress:
         progress(1.0, "T4 Black-box selesai")
@@ -371,8 +371,8 @@ def make_figures(samples, t1_recs=None, t3_recs=None, session_embed=None):
 
 # -------------------------------------------------------------- Orkestrator --
 def run(tests=None, reps: int = 10, progress=None, custom_samples=None, session_embed=None):
-    """Jalankan daftar pengujian (T1, T2, T3, T6) dan hasilkan CSV + grafik."""
-    selected = set(tests or ["T1", "T2", "T3", "T6"])
+    """Jalankan daftar pengujian (T1, T2, T3, T4) dan hasilkan CSV + grafik."""
+    selected = set(tests or ["T1", "T2", "T3", "T4"])
     samples = custom_samples if custom_samples else _load_samples()
     ec = session_embed["ec"] if session_embed else EC_DEFAULT
     lsb_params = session_embed["params"] if session_embed else LSB_PARAMS
@@ -384,8 +384,8 @@ def run(tests=None, reps: int = 10, progress=None, custom_samples=None, session_
         plan.append(("T1", 15))
     if "T2" in selected or "T3" in selected:
         plan.append(("T23", 60))
-    if "T6" in selected:
-        plan.append(("T6", 10))
+    if "T4" in selected:
+        plan.append(("T4", 10))
     plan.append(("FIG", 15))
     total_w = sum(w for _, w in plan)
     acc = 0.0
@@ -404,8 +404,8 @@ def run(tests=None, reps: int = 10, progress=None, custom_samples=None, session_
             _, t3 = run_t2_t3(samples, reps=reps, do_t2=("T2" in selected),
                               do_t3=("T3" in selected), progress=sub_cb(w),
                               ec=ec, lsb_params=lsb_params)
-        elif key == "T6":
-            run_t6(samples, sub_cb(w))
+        elif key == "T4":
+            run_t4(samples, sub_cb(w))
         elif key == "FIG":
             if progress:
                 progress(acc / total_w, "Membuat grafik 300 DPI...")
@@ -416,9 +416,9 @@ def run(tests=None, reps: int = 10, progress=None, custom_samples=None, session_
 
 
 def main():
-    p = argparse.ArgumentParser(description="Jalankan pengujian KriptoStego LSB (T1, T2, T3, T6).")
+    p = argparse.ArgumentParser(description="Jalankan pengujian KriptoStego LSB (T1, T2, T3, T4).")
     p.add_argument("--reps", type=int, default=10, help="Jumlah pengulangan T2/T3 (default 10)")
-    p.add_argument("--tests", type=str, default="T1,T2,T3,T6",
+    p.add_argument("--tests", type=str, default="T1,T2,T3,T4",
                    help="Daftar pengujian dipisah koma")
     args = p.parse_args()
     tests = [t.strip().upper() for t in args.tests.split(",") if t.strip()]

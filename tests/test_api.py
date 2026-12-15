@@ -132,6 +132,6 @@ def test_experiments_endpoints(client):
     assert r.status_code == 200 and "running" in r.get_json()
     r2 = client.get("/api/experiments/results")
     assert r2.status_code == 200 and r2.get_json()["ok"] is True
-    # Validasi tes tidak valid (termasuk T4/T5 yang sudah dihapus)
-    assert client.post("/api/experiments/run", json={"tests": ["T4"]}).status_code == 400
+    # Validasi tes tidak valid (T5 tidak dikenal)
+    assert client.post("/api/experiments/run", json={"tests": ["T5"]}).status_code == 400
     assert client.post("/api/experiments/run", json={"tests": ["T99"]}).status_code == 400

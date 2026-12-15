@@ -5,7 +5,7 @@ Keamanan: password dan pesan hanya diproses di memori; tidak pernah ditulis
 ke disk maupun log. Citra hasil dikirim kembali sebagai data-URL Base64.
 Sesi terakhir (cover asli, stego, metrik, dan status ekstraksi) disimpan di
 memori RAM saja agar halaman Pengujian dapat langsung menampilkan perbandingan
-cover asli vs stego serta menjalankan T1/T2/T3/T6 memakai citra cover tersebut.
+cover asli vs stego serta menjalankan T1/T2/T3/T4 memakai citra cover tersebut.
 """
 from __future__ import annotations
 
@@ -275,7 +275,7 @@ def api_experiments_session():
 # ------------------------------------------------------------ eksperimen ---
 _job = {"running": False, "progress": 0.0, "stage": "", "error": None, "done": False}
 _job_lock = threading.Lock()
-VALID_TESTS = {"T1", "T2", "T3", "T6"}
+VALID_TESTS = {"T1", "T2", "T3", "T4"}
 
 
 def _run_job(tests, reps, custom_samples, session_embed):
@@ -297,9 +297,9 @@ def _run_job(tests, reps, custom_samples, session_embed):
 
 @app.post("/api/experiments/run")
 def api_experiments_run():
-    """Jalankan pengujian T1, T2, T3, T6 memakai citra dari sesi Enkripsi & Sisipkan."""
+    """Jalankan pengujian T1, T2, T3, T4 memakai citra dari sesi Enkripsi & Sisipkan."""
     data = request.get_json(silent=True) or request.form
-    tests = data.get("tests") or ["T1", "T2", "T3", "T6"]
+    tests = data.get("tests") or ["T1", "T2", "T3", "T4"]
     if isinstance(tests, str):
         tests = [t.strip() for t in tests.split(",") if t.strip()]
     try:
@@ -307,7 +307,7 @@ def api_experiments_run():
     except (TypeError, ValueError):
         return jsonify(ok=False, error="reps harus bilangan bulat."), 400
     if not set(tests) <= VALID_TESTS:
-        return jsonify(ok=False, error="Daftar tes harus bagian dari T1, T2, T3, T6."), 400
+        return jsonify(ok=False, error="Daftar tes harus bagian dari T1, T2, T3, T4."), 400
 
     with _session_lock:
         emb = _last_session["embed"]
